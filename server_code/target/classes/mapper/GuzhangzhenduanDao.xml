@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.cl.dao.GuzhangzhenduanDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.cl.entity.GuzhangzhenduanEntity" id="guzhangzhenduanMap">
+        <result property="shebeimingcheng" column="shebeimingcheng"/>
+        <result property="shebeiweizhi" column="shebeiweizhi"/>
+        <result property="dianya" column="dianya"/>
+        <result property="dianliu" column="dianliu"/>
+        <result property="gonglv" column="gonglv"/>
+        <result property="pinlv" column="pinlv"/>
+        <result property="jienengjianpai" column="jienengjianpai"/>
+        <result property="dianlixiaohao" column="dianlixiaohao"/>
+        <result property="caijileixing" column="caijileixing"/>
+        <result property="yunxingzhuangtai" column="yunxingzhuangtai"/>
+        <result property="wendu" column="wendu"/>
+        <result property="shidu" column="shidu"/>
+        <result property="zhenduanjieguo" column="zhenduanjieguo"/>
+        <result property="luxianzhuangtai" column="luxianzhuangtai"/>
+        <result property="dianlifuhe" column="dianlifuhe"/>
+        <result property="biandianzhanzhuangtai" column="biandianzhanzhuangtai"/>
+        <result property="fadianjiyunxing" column="fadianjiyunxing"/>
+    </resultMap>
+
+    <select id="selectListView"
+		resultType="com.cl.entity.view.GuzhangzhenduanView" >
+
+		SELECT  guzhangzhenduan.* FROM guzhangzhenduan  guzhangzhenduan 	        
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.cl.entity.view.GuzhangzhenduanView" >
+		SELECT * FROM guzhangzhenduan  guzhangzhenduan <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+
+    <select id="selectValue" resultType="map" >
+        SELECT ${params.xColumn}, ROUND(sum(${params.yColumn}),1) total FROM guzhangzhenduan
+        <where> 1=1 ${ew.sqlSegment}</where>
+        group by ${params.xColumn}
+        limit 10
+    </select>
+
+    <select id="selectTimeStatValue" resultType="map" >
+        <if test = 'params.timeStatType == "日"'>
+                SELECT DATE_FORMAT(${params.xColumn},'%Y-%m-%d') ${params.xColumn}, sum(${params.yColumn}) total FROM guzhangzhenduan
+                <where> 1=1 ${ew.sqlSegment}</where>
+                group by DATE_FORMAT(${params.xColumn},'%Y-%m-%d')
+        </if>
+        <if test = 'params.timeStatType == "月"'>
+                SELECT DATE_FORMAT(${params.xColumn},'%Y-%m') ${params.xColumn}, sum(${params.yColumn}) total FROM guzhangzhenduan
+                <where> 1=1 ${ew.sqlSegment}</where>
+                group by DATE_FORMAT(${params.xColumn},'%Y-%m')
+        </if>
+        <if test = 'params.timeStatType == "年"'>
+                SELECT DATE_FORMAT(${params.xColumn},'%Y') ${params.xColumn}, sum(${params.yColumn}) total FROM guzhangzhenduan
+                <where> 1=1 ${ew.sqlSegment}</where>
+                group by DATE_FORMAT(${params.xColumn},'%Y')
+        </if>
+    </select>
+
+    <select id="selectGroup" resultType="map" >
+        SELECT ${params.column} , count(1) total FROM guzhangzhenduan
+        <where> 1=1 ${ew.sqlSegment}</where>
+        group by ${params.column}
+        limit 10
+    </select>
+
+
+
+</mapper>
